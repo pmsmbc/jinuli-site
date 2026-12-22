@@ -24,10 +24,10 @@ export function ServiceShowcase({ service }: { service: ServiceInfo }) {
             </KRDSButton>
           )}
           {service.privacy && 'to' in service.privacy && (
-            <KRDSButton to={service.privacy.to} variant="secondary" size="medium">{service.name} 개인정보처리방침</KRDSButton>
+            <KRDSButton to={service.privacy.to} variant="secondary" size="medium"><span className="sr-only">{service.name} </span>개인정보처리방침</KRDSButton>
           )}
           {service.privacy && 'href' in service.privacy && (
-            <KRDSButton href={service.privacy.href} variant="secondary" size="medium">{service.name} 개인정보처리방침</KRDSButton>
+            <KRDSButton href={service.privacy.href} variant="secondary" size="medium"><span className="sr-only">{service.name} </span>개인정보처리방침</KRDSButton>
           )}
         </p>
       </div>

@@ -1,7 +1,7 @@
 /**
  * KRDS 표 래퍼. 검증된 클래스: krds-table-wrap > table.tbl.col.data (+ caption, thead th[scope=col], tbody th[scope=row])
  * 출처: node_modules/krds-uiux/html/code/table.html (krds-uiux 1.1.0)
- * 좁은 화면에서는 krds-table-wrap 이 가로 스크롤을 맡는다.
+ * 좁은 화면에서는 krds-table-wrap 이 가로 스크롤을 맡는다. 키보드 화살표로도 스크롤하도록 포커스를 받고(tabIndex 0), 이름은 caption 과 같다.
  */
 import type { ReactNode } from 'react';
 
@@ -23,7 +23,9 @@ export interface KRDSTableProps {
 
 export function KRDSTable({ caption, columns, rows, rowHeader = false, className }: KRDSTableProps) {
   return (
-    <div className={['krds-table-wrap', className].filter(Boolean).join(' ')}>
+    // 가로로 스크롤되는 영역은 키보드 포커스를 받아야 한다(axe scrollable-region-focusable).
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+    <div className={['krds-table-wrap', className].filter(Boolean).join(' ')} role="region" aria-label={caption} tabIndex={0}>
       <table className="tbl col data">
         <caption>{caption}</caption>
         {columns.some((c) => c.width) && (
