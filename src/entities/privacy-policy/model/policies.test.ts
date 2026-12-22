@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PRIVACY_POLICIES, findPolicy, splitLinks } from './policies';
 import { DAEHAN_KIDS_HANJA_POLICY } from './daehan-kids-hanja';
 
-// 앱 리포 src/features/legal/privacyPolicy.ts (157c67e) 의 절 제목. 어긋나면 두 벌이 갈린 것이다.
+// 앱 리포 src/features/legal/privacyPolicy.ts (c7d1bd4) 의 절 제목. 어긋나면 두 벌이 갈린 것이다.
 const ORIGINAL_TITLES = [
   '1. 개인정보를 수집하지 않아요',
   '2. 어린이 이용자',
@@ -17,6 +17,12 @@ const ORIGINAL_TITLES = [
 describe('대한 어린이 한자 개인정보처리방침', () => {
   it('앱 리포 원본과 절 수·제목이 같다', () => {
     expect(DAEHAN_KIDS_HANJA_POLICY.sections.map((s) => s.title)).toEqual(ORIGINAL_TITLES);
+  });
+  it('시행일과 대상 급수 문장이 앱 리포 원본과 같다', () => {
+    expect(DAEHAN_KIDS_HANJA_POLICY.effectiveDate).toBe('2026-12-22');
+    expect(DAEHAN_KIDS_HANJA_POLICY.sections[1].body[0]).toBe(
+      '앱은 한자급수자격검정 8급부터 5급을 준비하는 어린이가 쓰도록 만들었습니다. 만 14세 미만 어린이의 개인정보도 수집하지 않으므로 보호자 동의를 받는 절차가 따로 없습니다.',
+    );
   });
   it('모든 절에 본문이 있고 임시 문의처가 남아 있지 않다', () => {
     for (const s of DAEHAN_KIDS_HANJA_POLICY.sections) expect(s.body.length).toBeGreaterThan(0);
