@@ -68,8 +68,9 @@ export const ALL_SERVICES: ServiceInfo[] = [
     name: '대한 어린이 한자',
     kind: 'app',
     icon: '/marks/daehan-kids-hanja.png',
-    platforms: '안드로이드 · iOS',
-    status: 'preparing',
+    platforms: '안드로이드',
+    status: 'released',
+    url: 'https://play.google.com/store/apps/details?id=kr.daehankidshanja.app',
     summary:
       '대한검정회 한자급수자격검정 8급부터 준5급까지 준비하는 초등학생을 위한 비공식 학습 앱입니다. 급수를 고르면 그 급수의 한자를 플래시카드로 외우고, 실제 시험과 같은 문항 수와 제한 시간으로 모의고사를 풉니다.',
     features: [

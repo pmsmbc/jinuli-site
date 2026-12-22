@@ -43,7 +43,7 @@ const HOME_JSON_LD: JsonLd[] = [
     name: APP.name,
     applicationCategory: 'EducationalApplication',
     applicationSubCategory: '한자 급수 시험 학습',
-    operatingSystem: 'Android, iOS',
+    operatingSystem: 'Android',
     inLanguage: 'ko',
     description: APP.summary,
     image: `${SITE.url}${APP.icon}`,
@@ -74,7 +74,7 @@ export function HomePage() {
             </p>
             <p className="home-hero-actions">
               {APP.url ? (
-                <KRDSButton href={APP.url} variant="primary" size="large">앱 설치하기</KRDSButton>
+                <KRDSButton href={APP.url} variant="primary" size="large">구글 플레이에서 설치</KRDSButton>
               ) : (
                 <KRDSButton to="/#app" variant="primary" size="large">앱 자세히 보기</KRDSButton>
               )}

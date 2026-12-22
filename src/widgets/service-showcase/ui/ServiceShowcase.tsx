@@ -20,7 +20,7 @@ export function ServiceShowcase({ service }: { service: ServiceInfo }) {
         <p className="service-showcase-links">
           {service.url && (
             <KRDSButton href={service.url} variant="primary" size="medium">
-              {service.name} 열기 <i className="svg-icon ico-angle right" aria-hidden="true"></i>
+              {service.kind === 'app' ? '구글 플레이에서 설치' : `${service.name} 열기`} <i className="svg-icon ico-angle right" aria-hidden="true"></i>
             </KRDSButton>
           )}
           {service.privacy && 'to' in service.privacy && (

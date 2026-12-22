@@ -31,11 +31,11 @@ export function AppCta({ level }: { level?: LevelInfo }) {
         />
         <p className="app-cta-actions">
           {APP.url ? (
-            <KRDSButton href={APP.url} variant="primary" size="large">앱 설치하기</KRDSButton>
+            <KRDSButton href={APP.url} variant="primary" size="large">구글 플레이에서 설치</KRDSButton>
           ) : (
             <KRDSButton to="/#app" variant="primary" size="large">앱 자세히 보기</KRDSButton>
           )}
-          <KRDSButton to="/#faq" variant="secondary" size="large">출시 일정·가격</KRDSButton>
+          <KRDSButton to="/#price" variant="secondary" size="large">무료·유료 범위 보기</KRDSButton>
         </p>
       </div>
     </aside>

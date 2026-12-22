@@ -1,5 +1,7 @@
 /** 자주 묻는 질문. 답은 서비스 소개(entities/service)·급수 데이터(entities/hanja)·방침(entities/privacy-policy)에 있는 사실만 쓴다. 바뀌면 여기만 고친다. */
-import { DAEHAN_KIDS_HANJA_PRICING as P } from '@entities/service';
+import { DAEHAN_KIDS_HANJA_PRICING as P, findService } from '@entities/service';
+
+const APP_URL = findService('daehan-kids-hanja')!.url!;
 
 export interface FaqItem {
   question: string;
@@ -28,10 +30,10 @@ export const FAQ: FaqItem[] = [
     link: { label: '앱 소개 보기', to: '/#app' },
   },
   {
-    question: '"대한 어린이 한자" 앱은 언제 나오나요?',
+    question: '"대한 어린이 한자" 앱은 어디에서 설치하나요?',
     answer:
-      '출시 준비 중입니다. 대한검정회 한자급수자격검정 8급부터 준5급까지 다루는 비공식 학습 앱으로, 안드로이드와 iOS 스토어에 올라가면 이 사이트 첫 화면에 설치 링크를 넣고 안내합니다. 광고와 회원 가입이 없고 인터넷 없이 동작합니다.',
-    link: { label: '대한 어린이 한자 개인정보처리방침', to: '/privacy/daehan-kids-hanja/' },
+      '구글 플레이에서 설치할 수 있습니다. 안드로이드 휴대전화와 태블릿에서 구글 플레이를 열고 "대한 어린이 한자"를 검색하거나 아래 링크를 누르세요. 아이폰·아이패드용 앱은 아직 없습니다. 광고와 회원 가입이 없고 인터넷 없이 동작합니다.',
+    link: { label: '구글 플레이에서 설치', href: APP_URL },
   },
   {
     question: '대한검정회 공식 앱인가요?',
@@ -47,7 +49,7 @@ export const FAQ: FaqItem[] = [
   {
     question: '지누리컴퍼니는 무엇을 하는 회사인가요?',
     answer:
-      '회원 가입 없이 바로 쓰는 앱과 웹 서비스를 직접 만들고 운영하는 작은 회사입니다. 지금은 초등학생이 대한검정회 한자급수 시험을 준비하는 학습 앱 "대한 어린이 한자"를 만들고 있습니다.',
+      '회원 가입 없이 바로 쓰는 앱과 웹 서비스를 직접 만들고 운영하는 작은 회사입니다. 지금은 초등학생이 대한검정회 한자급수 시험을 준비하는 학습 앱 "대한 어린이 한자"를 만들어 운영합니다.',
     link: { label: '회사 정보 보기', to: '/#company' },
   },
   {

@@ -8,7 +8,7 @@ export interface ServiceInfo {
   kind: ServiceKind;
   /** 서비스 아이콘(정사각 PNG, public/marks/). 각 서비스 리포의 로고를 192px 로 줄여 복사한 것이다. */
   icon: string;
-  /** 플랫폼·언어 한 줄. 예: '안드로이드 · iOS', '웹 · 한국어·English·日本語' */
+  /** 플랫폼·언어 한 줄. 예: '안드로이드', '웹 · 한국어·English·日本語' */
   platforms: string;
   status: ServiceStatus;
   /** 운영 중인 웹 서비스의 주소. 앱은 스토어에 올라가면 넣는다. */
