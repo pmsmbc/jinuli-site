@@ -1,5 +1,5 @@
 /** 급수 id. 앱 리포 content/levels.json 의 id 와 같다(URL 조각으로도 쓴다). */
-export type LevelId = '8' | '7' | '6' | 'j5';
+export type LevelId = '8' | '7' | '6' | 'j5' | '5';
 
 export interface LevelInfo {
   id: LevelId;
@@ -16,7 +16,7 @@ export interface LevelInfo {
   passScore: number;
   /** 합격에 필요한 최소 정답 수. */
   minCorrect: number;
-  /** 앱 안 문항 수(스토어 문안 기준, 2026-10-28). */
+  /** 앱 안 문항 수(앱 1.1.0 content/questions, 2026-12-22). */
   questionBank: number;
 }
 
@@ -34,6 +34,8 @@ export interface HanjaInfo {
   /** 아이 눈높이 뜻풀이. */
   gloss: string;
   category: HanjaCategory;
-  /** 이 한자가 들어간 낱말. */
+  /** 이 한자가 들어간 낱말. 앱에 낱말이 없는 한자는 빈 배열. */
   words: string[];
+  /** 훈이나 음이 둘 이상인 한자의 풀이별 훈·음. */
+  senses?: { hun: string; eum: string; words: string[] }[];
 }
