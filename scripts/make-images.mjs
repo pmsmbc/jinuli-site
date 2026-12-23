@@ -39,7 +39,7 @@ const og = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
 </style></head><body><div class="wrap">
   <div><div class="logo"></div>
     <h1>초등 한자 급수 시험,<br>앱 하나로 준비해요</h1>
-    <p>8급~준5급 플래시카드 · 모의고사 40회 · 오답노트<br>광고 없음 · 회원 가입 없음 · 8급 무료</p>
+    <p>8급~5급 플래시카드 · 모의고사 50회 · 오답노트<br>광고 없음 · 회원 가입 없음 · 8급 무료</p>
     <div class="url">jinuli.com</div></div>
   <ul class="marks">${MARKS.map(([m, n]) => `<li><div class="mark"><img src="${dataUri(`public/marks/${m}.png`, 'image/png')}"></div><div class="name">${n}</div></li>`).join('')}</ul>
 </div></body></html>`;

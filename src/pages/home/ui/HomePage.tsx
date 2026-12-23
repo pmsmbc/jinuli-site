@@ -1,6 +1,6 @@
 import { COMPANY } from '@entities/company';
 import { FAQ } from '@entities/faq';
-import { LEVELS } from '@entities/hanja';
+import { LEVELS, TOTAL_MOCK_EXAMS, TOTAL_QUESTIONS } from '@entities/hanja';
 import { DAEHAN_KIDS_HANJA_PRICING as P, findService } from '@entities/service';
 import { Seo, faqPageJsonLd, type JsonLd } from '@shared/lib/seo';
 import { SITE } from '@shared/config/site';
@@ -21,8 +21,6 @@ const SCREENS = [
   { src: '/screens/exam.png', caption: '모의고사 — 실제 시험과 같은 문항 수·제한 시간' },
   { src: '/screens/review.png', caption: '해설 — 틀린 문제만 골라 보기' },
 ];
-
-const TOTAL_QUESTIONS = LEVELS.reduce((n, l) => n + l.questionBank, 0);
 
 /** 첫 화면의 구조화 데이터: 회사, 이 사이트, 앱(MobileApplication, 무료 + 일회성 결제), FAQ. 값은 모두 entities 에서 온다. */
 const HOME_JSON_LD: JsonLd[] = [
@@ -52,7 +50,7 @@ const HOME_JSON_LD: JsonLd[] = [
     isAccessibleForFree: true,
     offers: [
       { '@type': 'Offer', price: '0', priceCurrency: 'KRW', description: `${P.freeLevel} 전체와 다른 급수의 ${P.freeInPaidLevels}` },
-      { '@type': 'Offer', name: P.unlockName, price: String(P.unlockPriceKrw), priceCurrency: 'KRW', description: '7급·6급·준5급 전체, 일회성 결제' },
+      { '@type': 'Offer', name: P.unlockName, price: String(P.unlockPriceKrw), priceCurrency: 'KRW', description: '7급·6급·준5급·5급 전체, 일회성 결제' },
     ],
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
@@ -70,7 +68,7 @@ export function HomePage() {
           <div>
             <h1 id="hero-title" className="home-hero-title">초등학생 한자 급수 시험,<br />앱 하나로 준비하는<br />대한 어린이 한자</h1>
             <p className="home-hero-lead">
-              대한검정회 한자급수자격검정 8급·7급·6급·준5급을 준비하는 초등학생을 위한 학습 앱입니다. 급수별 한자를 플래시카드로 외우고, 실제 시험과 같은 문항 수와 제한 시간으로 모의고사 40회를 풉니다. 광고 없음, 회원 가입 없음, {P.freeLevel} 무료.
+              대한검정회 한자급수자격검정 8급·7급·6급·준5급·5급을 준비하는 초등학생을 위한 학습 앱입니다. 급수별 한자를 플래시카드로 외우고, 실제 시험과 같은 문항 수와 제한 시간으로 모의고사 {TOTAL_MOCK_EXAMS}회를 풉니다. 광고 없음, 회원 가입 없음, {P.freeLevel} 무료.
             </p>
             <p className="home-hero-actions">
               {APP.url ? (
@@ -108,19 +106,19 @@ export function HomePage() {
 
       <PageSection id="levels" title="급수별 분량과 시험 형식">
         <p>
-          급수마다 한자가 누적되고 문항 수와 시간이 늘어납니다. 앱에는 급수별 모의고사 10회(모두 40회)와 문항 {TOTAL_QUESTIONS.toLocaleString('ko-KR')}개가 들어 있습니다. 급수 이름을 누르면 그 급수의 배정 한자 전체를 볼 수 있습니다.
+          급수마다 한자가 누적되고 문항 수와 시간이 늘어납니다. 앱에는 급수별 모의고사 10회(모두 {TOTAL_MOCK_EXAMS}회)와 문항 {TOTAL_QUESTIONS.toLocaleString('ko-KR')}개가 들어 있습니다. 급수 이름을 누르면 그 급수의 배정 한자 전체를 볼 수 있습니다.
         </p>
         <LevelFormatTable linkLevels />
         <p className="home-note">
-          앱 문항 수: {LEVELS.map((l) => `${l.name} ${l.questionBank.toLocaleString('ko-KR')}개`).join(' · ')}. 2026년 일부 급수 시험 시간이 바뀐다는 안내가 있으니 접수 전 공식 시간표를 확인하세요.
+          앱 문항 수: {LEVELS.map((l) => `${l.name} ${l.questionBank.toLocaleString('ko-KR')}개`).join(' · ')}. 시험 시간은 바뀔 수 있으니 접수 전 공식 시간표를 확인하세요.
         </p>
       </PageSection>
 
       <PageSection id="price" title="무료와 유료">
         <dl className="home-info">
           <dt>{P.freeLevel}</dt><dd>한자 공부, 플래시카드, 유형별 연습, 모의고사 10회 모두 무료</dd>
-          <dt>7급·6급·준5급</dt><dd>{P.freeInPaidLevels} 무료. 나머지 플래시카드·유형별 연습·모의고사 2~10회는 아래 결제로 열림</dd>
-          <dt>{P.unlockName}</dt><dd>{P.unlockPriceKrw.toLocaleString('ko-KR')}원 한 번 결제(구독 아님). 7급·6급·준5급이 모두 열림. 결제 전 보호자 확인({P.parentalGate})</dd>
+          <dt>7급·6급·준5급·5급</dt><dd>{P.freeInPaidLevels} 무료. 나머지 플래시카드·유형별 연습·모의고사 2~10회는 아래 결제로 열림</dd>
+          <dt>{P.unlockName}</dt><dd>{P.unlockPriceKrw.toLocaleString('ko-KR')}원 한 번 결제(구독 아님). 7급·6급·준5급·5급이 모두 열림. 결제 전 보호자 확인({P.parentalGate})</dd>
           <dt>그 밖에</dt><dd>광고 없음, 회원 가입·로그인 없음, 개인정보 수집 없음. 인터넷 없이 공부할 수 있음(결제·구매 확인에만 사용)</dd>
         </dl>
       </PageSection>
