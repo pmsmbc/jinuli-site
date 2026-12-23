@@ -83,4 +83,5 @@ body {
 //    오른쪽으로 넘쳐 화면 전체에 가로 스크롤이 생긴다. 카드 폭에 맞추고 넘치는 표는 래퍼 안에서만 스크롤한다.
 .page-section-card .krds-table-wrap {
   width: 100%;
+  position: relative; // 표 칸 안의 .sr-only(절대 위치)가 래퍼 밖으로 나가 화면 폭을 넓히지 않게 한다.
 }

@@ -22,7 +22,7 @@ const server = createServer((req, res) => {
 const base = `http://localhost:${server.address().port}`;
 const axeSource = readFileSync(fileURLToPath(new URL('../node_modules/axe-core/axe.min.js', import.meta.url)), 'utf8');
 
-const routes = ['/', '/hanja/', '/hanja/8/', '/hanja/7/', '/hanja/6/', '/hanja/j5/', '/privacy/', '/privacy/site/', '/privacy/daehan-kids-hanja/', '/no-such-page/'];
+const routes = ['/', '/hanja/', '/hanja/8/', '/hanja/7/', '/hanja/6/', '/hanja/j5/', '/hanja/5/', '/privacy/', '/privacy/site/', '/privacy/daehan-kids-hanja/', '/no-such-page/'];
 const browser = await chromium.launch();
 let failures = 0;
 for (const route of routes) {
