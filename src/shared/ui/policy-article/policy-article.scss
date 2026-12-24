@@ -46,4 +46,6 @@
   .policy-title { font-size: var(--krds-mobile-font-size-heading-large); }
   .policy-body { padding: var(--krds-padding-2) var(--krds-padding-6) var(--krds-padding-8); }
   .policy h3 { font-size: var(--krds-mobile-font-size-heading-medium); }
+  // 방침 이름이 긴 버튼은 좁은 화면(320px)에서 카드 밖으로 넘친다. 한 줄 고정을 풀어 두 줄로 접는다.
+  .policy-list .krds-btn { max-width: 100%; height: auto; min-height: var(--krds-button--size-height-large); padding-block: var(--krds-padding-3); white-space: normal; word-break: keep-all; }
 }
