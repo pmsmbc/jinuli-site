@@ -39,7 +39,7 @@ src/
 KRDS 래퍼 사용법과 규칙: `src/shared/ui/krds/README.md`.
 
 ## 고칠 값
-- 연락 이메일: `src/entities/company/model/company.ts` 의 `email`, 그리고 방침 본문 `src/entities/privacy-policy/model/daehan-kids-hanja.ts` 의 `CONTACT`.
+- 연락 이메일: `src/entities/company/model/company.ts` 의 `email` 하나(방침 본문·FAQ·하단이 모두 이 값을 쓴다). 바꾸면 방침 두 개(`entities/privacy-policy`)의 시행일도 고친다.
 - 사업자등록번호: `company.ts` 의 `businessNumber`.
 - 구글 태그 관리자 컨테이너 ID: `src/shared/config/site.ts` 의 `gtmId`. 빌드 때만 `index.html` 에 들어간다(`vite.config.ts` 의 site-head 플러그인). 비우면 안 넣는다.
 - 서치콘솔·네이버 서치어드바이저 소유 확인: 같은 파일 `verification.google` / `verification.naver` 에 content 값을 넣고 배포한다.

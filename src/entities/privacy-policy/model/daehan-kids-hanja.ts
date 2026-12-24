@@ -1,17 +1,18 @@
 /**
  * 대한 어린이 한자 개인정보처리방침.
- * 원본: 앱 리포 daehan-kids-hanja `src/features/legal/privacyPolicy.ts` (main c7d1bd4, 2026-12-22).
- * 원본이 바뀌면 여기도 같이 고친다. 문의처 PRIVACY_CONTACT 는 앱 리포와 같은 회사 이메일이다.
+ * 원본: 앱 리포 daehan-kids-hanja `src/features/legal/privacyPolicy.ts` (main 00a43ab, 앱 1.1.1, 2026-12-24).
+ * 원본이 바뀌면 여기도 같이 고친다. 문의처는 회사 이메일(entities/company)이며 앱의 PRIVACY_CONTACT 와 같아야 한다.
  */
+import { COMPANY } from '@entities/company';
 import type { PrivacyPolicy } from './types';
 
 const APP_NAME = '대한 어린이 한자';
-const CONTACT = 'admin@jinuli.com';
+const CONTACT = COMPANY.email;
 
 export const DAEHAN_KIDS_HANJA_POLICY: PrivacyPolicy = {
   appSlug: 'daehan-kids-hanja',
   appName: APP_NAME,
-  effectiveDate: '2026-12-22',
+  effectiveDate: '2026-12-24',
   summary: '이 앱은 개인정보를 수집하지 않습니다. 회원 가입, 로그인, 서버가 없고, 학습 기록은 모두 이용자의 기기 안에만 저장됩니다.',
   sections: [
     {
@@ -61,7 +62,7 @@ export const DAEHAN_KIDS_HANJA_POLICY: PrivacyPolicy = {
     },
     {
       title: '8. 문의',
-      body: [`개인정보와 관련한 문의는 지누리컴퍼니 ${CONTACT}로 보내 주세요.`],
+      body: [`개인정보와 관련한 문의는 지누리컴퍼니 ${CONTACT}으로 보내 주세요.`],
     },
   ],
 };

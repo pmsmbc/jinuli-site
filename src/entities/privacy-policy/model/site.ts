@@ -3,14 +3,15 @@
  * 사이트는 구글 태그 관리자(shared/config/site.ts 의 gtmId)로 구글 애널리틱스 4 를 쓰므로 그 수집·국외 이전을 고지한다.
  * 분석 도구를 빼거나 바꾸면 1·3·4·5절을 같이 고친다.
  */
+import { COMPANY } from '@entities/company';
 import type { PolicyDoc } from './types';
 
-const CONTACT = 'admin@jinuli.com';
+const CONTACT = COMPANY.email;
 
 export const SITE_PRIVACY_POLICY: PolicyDoc & { slug: 'site'; name: string } = {
   slug: 'site',
   name: 'jinuli.com 웹사이트',
-  effectiveDate: '2026-10-22',
+  effectiveDate: '2026-12-24',
   summary:
     'jinuli.com은 회원 가입이나 문의 폼 없이 운영하는 안내 사이트입니다. 방문 통계를 위해 구글 애널리틱스를 쓰며, 이때 쿠키와 기기 정보가 구글에 전달됩니다. 이름·이메일 같은 직접 식별 정보는 사이트가 수집하지 않습니다.',
   sections: [
@@ -76,7 +77,7 @@ export const SITE_PRIVACY_POLICY: PolicyDoc & { slug: 'site'; name: string } = {
       title: '9. 문의와 개인정보 보호책임자',
       body: [
         `개인정보 보호책임자: 지누리컴퍼니 대표 (이메일 ${CONTACT})`,
-        `개인정보에 관한 문의, 열람·삭제 요청은 ${CONTACT} 로 보내 주세요. 영업일 기준 3일 안에 답장합니다.`,
+        `개인정보에 관한 문의, 열람·삭제 요청은 ${CONTACT}으로 보내 주세요. 영업일 기준 3일 안에 답장합니다.`,
       ],
     },
   ],

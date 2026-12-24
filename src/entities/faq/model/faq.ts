@@ -1,4 +1,5 @@
 /** 자주 묻는 질문. 답은 서비스 소개(entities/service)·급수 데이터(entities/hanja)·방침(entities/privacy-policy)에 있는 사실만 쓴다. 바뀌면 여기만 고친다. */
+import { COMPANY } from '@entities/company';
 import { DAEHAN_KIDS_HANJA_PRICING as P, findService } from '@entities/service';
 
 const APP_URL = findService('daehan-kids-hanja')!.url!;
@@ -54,7 +55,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     question: '어디로 문의하나요?',
-    answer: '회사, 앱, 개인정보에 관한 문의는 admin@jinuli.com 으로 보내 주세요. 영업일 기준 3일 안에 답장합니다.',
+    answer: `회사, 앱, 개인정보에 관한 문의는 ${COMPANY.email}으로 보내 주세요. 영업일 기준 3일 안에 답장합니다.`,
     link: { label: '문의하기', to: '/#contact' },
   },
 ];
