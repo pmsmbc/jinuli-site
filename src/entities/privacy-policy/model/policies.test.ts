@@ -34,8 +34,8 @@ describe('대한 어린이 한자 개인정보처리방침', () => {
   it('두 방침 모두 새 문의처만 쓴다', () => {
     for (const p of [DAEHAN_KIDS_HANJA_POLICY, SITE_PRIVACY_POLICY]) {
       const all = p.sections.flatMap((s) => s.body).join('\n');
-      expect(all).toContain('jinulicompany@gmail.com');
-      expect(all).not.toContain('admin@jinuli.com');
+      const emails = all.match(/[\w.]+@[\w-]+(\.[a-z]+)+/g) ?? [];
+      expect([...new Set(emails)]).toEqual(['jinulicompany@gmail.com']);
       expect(p.effectiveDate).toBe('2026-12-24');
     }
   });
