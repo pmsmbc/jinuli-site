@@ -14,7 +14,7 @@ import './HomePage.scss';
 const ORG_ID = `${SITE.url}/#organization`;
 const APP = findService('daehan-kids-hanja')!;
 
-/** 앱 화면 4장. 원본은 앱 리포 설계/스토어/스크린샷(1080×1920), 540px 로 줄여 public/screens 에 둔다. */
+/** 앱 화면 4장(1.1.0, 5급). 홈은 앱 리포 설계/스토어/스크린샷/01-홈, 나머지는 앱 웹 번들(d406c16)에서 찍었다. 1080×1920 을 540px 로 줄여 public/screens 에 둔다. */
 const SCREENS = [
   { src: '/screens/home.png', caption: '홈 — 급수를 고르고 바로 시작' },
   { src: '/screens/study.png', caption: '한자 공부 — 급수별 한자 목록과 훈음' },
